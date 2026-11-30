@@ -1,0 +1,14 @@
+# Changelog
+
+## v1.0.0 (2026-11-30)
+
+- Initial release.
+- Automatically pause external media (Spotify, YouTube, etc.) based on run progress.
+- Pause media at a specific level percentage.
+- Resume media at a specific level percentage.
+- Run-length trigger for Practice Mode and Start Position runs.
+- Resume media on game pause and on death.
+- Option to replace external media with the level song.
+- Configurable song volume when replacing media.
+- Master Enable/Disable toggle.
+- In-game settings popup accessible from the pause menu.
