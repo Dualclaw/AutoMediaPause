@@ -16,8 +16,8 @@ RunTracker::Action RunTracker::update(float currentPercent) {
     int pauseAt = Mod::get()->getSavedValue<int>("pause-at", 30);
     int resumeAt = Mod::get()->getSavedValue<int>("resume-at", 100);
 
-    // Check resume-at threshold first
-    if (!m_hasResumedAtPosition && resumeAt < 100 && currentPercent >= static_cast<float>(resumeAt)) {
+    // Check resume-at threshold first (skip if we started past it)
+    if (!m_hasResumedAtPosition && resumeAt < 100 && static_cast<float>(resumeAt) > m_runStartPercent && currentPercent >= static_cast<float>(resumeAt)) {
         m_hasResumedAtPosition = true;
         if (m_modPausedMedia) {
             return Action::Resume;
@@ -33,8 +33,8 @@ RunTracker::Action RunTracker::update(float currentPercent) {
         }
     }
 
-    // Check pause-at threshold
-    if (!m_hasPausedAtPosition && pauseAt > 0 && currentPercent >= static_cast<float>(pauseAt)) {
+    // Check pause-at threshold (skip if we started past it)
+    if (!m_hasPausedAtPosition && pauseAt > 0 && static_cast<float>(pauseAt) > m_runStartPercent && currentPercent >= static_cast<float>(pauseAt)) {
         m_hasPausedAtPosition = true;
         if (!m_modPausedMedia) {
             return Action::Pause;
