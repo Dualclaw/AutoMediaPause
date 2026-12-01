@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1 (2026-12-01)
+
+- Fixed Pause At triggering incorrectly when playing from a Start Position or in Practice Mode.
+- Pause At now only applies to normal runs from 0%.
+
 ## v1.0.0 (2026-11-30)
 
 - Initial release.

@@ -33,8 +33,8 @@ RunTracker::Action RunTracker::update(float currentPercent) {
         }
     }
 
-    // Check pause-at threshold (skip if we started past it)
-    if (!m_hasPausedAtPosition && pauseAt > 0 && static_cast<float>(pauseAt) > m_runStartPercent && currentPercent >= static_cast<float>(pauseAt)) {
+    // Check pause-at threshold (skip during practice/startpos runs, and if we started past it)
+    if (!m_runLengthEnabled && !m_hasPausedAtPosition && pauseAt > 0 && static_cast<float>(pauseAt) > m_runStartPercent && currentPercent >= static_cast<float>(pauseAt)) {
         m_hasPausedAtPosition = true;
         if (!m_modPausedMedia) {
             return Action::Pause;
