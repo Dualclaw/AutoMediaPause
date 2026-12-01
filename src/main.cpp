@@ -87,14 +87,10 @@ class $modify(AutoMediaPlayLayer, PlayLayer) {
 
         bool inPractice = m_isPracticeMode && practiceEnabled;
         bool atStartPos = m_startPosObject && startPosEnabled;
+        bool useRunLength = inPractice || atStartPos;
 
-        if (!inPractice && !atStartPos) {
-            g_runTracker.resetRun(0.f, false);
-            return;
-        }
-
-        float startPercent = this->getCurrentPercent();
-        g_runTracker.resetRun(startPercent, true);
+        float startPercent = (m_startPosObject || m_isPracticeMode) ? this->getCurrentPercent() : 0.f;
+        g_runTracker.resetRun(startPercent, useRunLength);
     }
 
     void postUpdate(float dt) {

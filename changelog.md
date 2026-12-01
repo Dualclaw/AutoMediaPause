@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.2 (2026-12-01)
+
+- Fixed Pause At still triggering from Start Positions and Practice Mode even with their toggles off.
+
 ## v1.0.1 (2026-12-01)
 
 - Fixed Pause At triggering incorrectly when playing from a Start Position or in Practice Mode.

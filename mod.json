@@ -5,7 +5,7 @@
   },
   "id": "dualclaw.auto-media-pause",
   "name": "Auto Media Pause",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "developer": "Dualclaw",
   "description": "Automatically pauses external media when you get a good run in GD.",
   "tags": ["gameplay", "enhancement", "interface", "offline"],
