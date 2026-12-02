@@ -21,9 +21,10 @@ static bool isDisabledByCheating() {
     if (!Mod::get()->getSavedValue<bool>("disable-when-cheating", true)) return false;
     auto pl = PlayLayer::get();
     if (!pl || !pl->m_statusLabel) return false;
+    if (!pl->m_statusLabel->isVisible()) return false;
     auto color = pl->m_statusLabel->getColor();
-    bool isGreen = (color.g > color.r);
-    return !isGreen;
+    bool isCheating = (color.r > color.g + 30);
+    return isCheating;
 }
 
 static void muteGameSong() {

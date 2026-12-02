@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1 (2026-12-02)
+
+- Fixed cheat detection falsely triggering when not cheating, preventing the mod from working on Start Positions and checkpoints.
+
 ## v1.1.0 (2026-12-02)
 
 - Added "Disable When Cheating" toggle - disables the mod when the cheat indicator is red/orange (e.g. noclip, speedhack).
