@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.0 (2026-12-02)
+
+- Added "Disable When Cheating" toggle - disables the mod when the cheat indicator is red/orange (e.g. noclip, speedhack).
+
 ## v1.0.2 (2026-12-01)
 
 - Fixed Pause At still triggering from Start Positions and Practice Mode even with their toggles off.

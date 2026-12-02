@@ -12,6 +12,7 @@ protected:
     void onToggleResumeOnPause(CCObject* sender);
     void onTogglePracticeMode(CCObject* sender);
     void onToggleStartPosition(CCObject* sender);
+    void onToggleCheatDisable(CCObject* sender);
     void onToggleReplaceSong(CCObject* sender);
     void onSliderChanged(CCObject* sender);
     void onInfo(CCObject* sender);

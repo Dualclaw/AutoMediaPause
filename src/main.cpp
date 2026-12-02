@@ -17,6 +17,15 @@ static bool isModEnabled() {
     return Mod::get()->getSavedValue<bool>("mod-enabled", true);
 }
 
+static bool isDisabledByCheating() {
+    if (!Mod::get()->getSavedValue<bool>("disable-when-cheating", true)) return false;
+    auto pl = PlayLayer::get();
+    if (!pl || !pl->m_statusLabel) return false;
+    auto color = pl->m_statusLabel->getColor();
+    bool isGreen = (color.g > color.r);
+    return !isGreen;
+}
+
 static void muteGameSong() {
     if (g_songMuted) return;
     FMODAudioEngine::sharedEngine()->setBackgroundMusicVolume(0.f);
@@ -74,6 +83,7 @@ class $modify(AutoMediaPlayLayer, PlayLayer) {
 
         if (g_isPlatformer) return;
         if (!isModEnabled()) return;
+        if (isDisabledByCheating()) return;
 
         if (g_runTracker.m_modPausedMedia) {
             MediaController::resumeMedia();
@@ -99,6 +109,7 @@ class $modify(AutoMediaPlayLayer, PlayLayer) {
         if (g_isPlatformer) return;
         if (!g_inLevel) return;
         if (!isModEnabled()) return;
+        if (isDisabledByCheating()) return;
 
         float currentPercent = this->getCurrentPercent();
         auto action = g_runTracker.update(currentPercent);

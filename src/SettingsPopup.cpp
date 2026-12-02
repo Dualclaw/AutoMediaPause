@@ -19,7 +19,7 @@ static CCMenuItemSpriteExtra* createInfoBtn(CCObject* target, SEL_MenuHandler ca
 }
 
 bool SettingsPopup::setup() {
-    if (!Popup::init(258.f, 264.f)) return false;
+    if (!Popup::init(258.f, 284.f)) return false;
 
     setTitle("Auto Media Pause");
 
@@ -94,27 +94,41 @@ bool SettingsPopup::setup() {
     startPosLabel->setPosition(ccp(labelX, settingsStartY - toggleSpacing * 2.f));
     m_buttonMenu->addChild(startPosLabel);
 
+    // --- Disable When Cheating ---
+    auto cheatToggle = CCMenuItemToggler::createWithStandardSprites(
+        this, menu_selector(SettingsPopup::onToggleCheatDisable), 0.42f
+    );
+    cheatToggle->toggle(Mod::get()->getSavedValue<bool>("disable-when-cheating", true));
+    cheatToggle->setPosition(toggleX, settingsStartY - toggleSpacing * 3.f);
+    m_buttonMenu->addChild(cheatToggle);
+
+    auto cheatLabel = CCLabelBMFont::create("Disable When Cheating", "bigFont.fnt");
+    cheatLabel->setScale(0.27f);
+    cheatLabel->setAnchorPoint(ccp(0.f, 0.5f));
+    cheatLabel->setPosition(ccp(labelX, settingsStartY - toggleSpacing * 3.f));
+    m_buttonMenu->addChild(cheatLabel);
+
     // --- Replace with Level Song ---
     auto replaceSongToggle = CCMenuItemToggler::createWithStandardSprites(
         this, menu_selector(SettingsPopup::onToggleReplaceSong), 0.42f
     );
     replaceSongToggle->toggle(Mod::get()->getSavedValue<bool>("replace-with-song", false));
-    replaceSongToggle->setPosition(toggleX, settingsStartY - toggleSpacing * 3.f);
+    replaceSongToggle->setPosition(toggleX, settingsStartY - toggleSpacing * 4.f);
     m_buttonMenu->addChild(replaceSongToggle);
 
     auto replaceSongLabel = CCLabelBMFont::create("Replace with Level Song", "bigFont.fnt");
     replaceSongLabel->setScale(0.27f);
     replaceSongLabel->setAnchorPoint(ccp(0.f, 0.5f));
-    replaceSongLabel->setPosition(ccp(labelX, settingsStartY - toggleSpacing * 3.f));
+    replaceSongLabel->setPosition(ccp(labelX, settingsStartY - toggleSpacing * 4.f));
     m_buttonMenu->addChild(replaceSongLabel);
 
     auto replaceInfo = createInfoBtn(this, menu_selector(SettingsPopup::onInfo), 4);
     float rsw = replaceSongLabel->getContentSize().width * replaceSongLabel->getScale();
-    replaceInfo->setPosition(labelX + rsw + 4.f, settingsStartY - toggleSpacing * 3.f + 5.f);
+    replaceInfo->setPosition(labelX + rsw + 4.f, settingsStartY - toggleSpacing * 4.f + 5.f);
     m_buttonMenu->addChild(replaceInfo);
 
     // --- Sliders ---
-    float sliderStartY = settingsStartY - toggleSpacing * 4.f - 6.f;
+    float sliderStartY = settingsStartY - toggleSpacing * 5.f - 6.f;
     float sliderSpacing = 30.f;
     float sliderScale = 0.48f;
 
@@ -201,6 +215,11 @@ bool SettingsPopup::setup() {
 void SettingsPopup::onToggleEnabled(CCObject* sender) {
     auto toggle = static_cast<CCMenuItemToggler*>(sender);
     Mod::get()->setSavedValue("mod-enabled", !toggle->isToggled());
+}
+
+void SettingsPopup::onToggleCheatDisable(CCObject* sender) {
+    auto toggle = static_cast<CCMenuItemToggler*>(sender);
+    Mod::get()->setSavedValue("disable-when-cheating", !toggle->isToggled());
 }
 
 void SettingsPopup::onToggleResumeOnPause(CCObject* sender) {
