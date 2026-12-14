@@ -221,13 +221,12 @@ class $modify(AutoMediaPauseLayer, PauseLayer) {
             sprite, this, menu_selector(AutoMediaPauseLayer::onSettingsBtn)
         );
         btn->setID("auto-media-pause-button"_spr);
+        btn->setZOrder(-1);
 
-        auto ws = CCDirector::sharedDirector()->getWinSize();
-        auto menu = CCMenu::create();
-        menu->setPosition(ccp(0.f, 0.f));
-        btn->setPosition(ccp(130.f, ws.height - 38.f));
-        menu->addChild(btn);
-        this->addChild(menu, 100);
+        if (auto menu = m_mainLayer->getChildByID("left-button-menu")) {
+            menu->addChild(btn);
+            menu->updateLayout();
+        }
     }
 
     void onSettingsBtn(CCObject*) {
