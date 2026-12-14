@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.2.0 (2026-12-14)
+## v1.1.2 (2026-12-14)
 
 - Moved settings button to the left button menu in the pause screen (matches how other mods like Death Tracker place their buttons).
 - Button now hides correctly when clicking the eyeball to hide the pause screen.
